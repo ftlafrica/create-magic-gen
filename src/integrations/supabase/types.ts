@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.18"
   }
   public: {
     Tables: {
@@ -22,6 +22,7 @@ export type Database = {
           viewed_at: string | null
           viewer_ip: string | null
         }
+        ComputedFields: never
         Insert: {
           certificate_id: string
           id?: string
@@ -61,6 +62,7 @@ export type Database = {
           template_id: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           certificate_code?: string
           course_name?: string | null
@@ -108,6 +110,7 @@ export type Database = {
           owner_id: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           description?: string | null
@@ -135,6 +138,7 @@ export type Database = {
           organization: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string | null
@@ -160,19 +164,20 @@ export type Database = {
           description: string | null
           id: string
           is_default: boolean | null
-          layout_json: Json
+          layout_json: NonNullable<Json>
           logo_url: string | null
           name: string
           owner_id: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           background_color?: string | null
           created_at?: string | null
           description?: string | null
           id?: string
           is_default?: boolean | null
-          layout_json?: Json
+          layout_json?: NonNullable<Json>
           logo_url?: string | null
           name: string
           owner_id: string
@@ -184,7 +189,7 @@ export type Database = {
           description?: string | null
           id?: string
           is_default?: boolean | null
-          layout_json?: Json
+          layout_json?: NonNullable<Json>
           logo_url?: string | null
           name?: string
           owner_id?: string
@@ -198,6 +203,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
